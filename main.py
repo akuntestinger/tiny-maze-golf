@@ -1,7 +1,6 @@
-import re,glob
-f,=glob.glob('/input/*')
-q=open('/out'+f[3:-2]+'out','w')
-for c,g in re.findall(r' (\d+)(\D+)',open(f).read()):
- w=int(c)+1;o=dict(enumerate(g));f=[g.find('S')];e=g.find('E');d=0
- while f and e not in f:f=[x+y for x in f for y in(1,-1,w,-w)if o.pop(x+y,'')>'#'];d+=1
- print(d if f else-1,file=q)
+import glob
+f,=glob.glob('/input/*');t=open(f).read().split()[1:];f=open(f'/output/{f[7:-3]}.out','w')
+while t:
+ R,C=map(int,t[:2]);g='#'.join(t[2:R+2])+'#'*-~C;t=t[R+2:];h=g.find;q=v={h('S')};d=0
+ while q and{h('E')}-q:q={x+k for x in q for k in(1,-1,~C,-~C)if g[x+k]>'#'}-v;v|=q;d+=1
+ print(q and d or-1,file=f)
